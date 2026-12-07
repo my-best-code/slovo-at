@@ -1,5 +1,5 @@
 // Готовые данные для повторяющихся блоков: собираются из словаря и src/data/site.ts.
-import { site, phoneHref } from '../data/site';
+import { site } from '../data/site';
 import { getDict, localePath, type Lang } from '../i18n';
 import type { CourseBlock, ServiceCard } from '../i18n/types';
 import { picture } from './images';
@@ -11,7 +11,6 @@ export function bookingProps(lang: Lang, siteUrl: URL | undefined) {
   const { common } = getDict(lang);
   return {
     title: common.booking.title,
-    phone: { label: common.booking.phoneLabel, display: site.phone, href: phoneHref },
     email: { label: common.booking.emailLabel, address: site.email },
     socials: site.socials,
     socialsLabel: common.booking.socialsLabel,
@@ -25,14 +24,13 @@ export function bookingProps(lang: Lang, siteUrl: URL | undefined) {
   };
 }
 
-/** Плашка «Свяжитесь с нами». withPhone — вариант с телефоном, all — заголовок «По всем вопросам…». */
-export function contactStripProps(lang: Lang, { withPhone = false, all = false } = {}) {
+/** Плашка «Свяжитесь с нами». all — заголовок «По всем вопросам…». */
+export function contactStripProps(lang: Lang, { all = false } = {}) {
   const { common } = getDict(lang);
   return {
     title: all ? common.contactStrip.titleAll : common.contactStrip.title,
     email: site.email,
     emailLabel: common.contactStrip.emailLabel,
-    phone: withPhone ? { label: common.contactStrip.phoneLabel, display: site.phone, href: phoneHref } : undefined,
   };
 }
 

@@ -8,8 +8,7 @@ export const site = {
   legalName: 'SLOVO Sprachschule e.U.',
   // Для JSON-LD: языковая школа — это EducationalOrganization.
   schemaType: 'EducationalOrganization',
-  email: 'info@slovo.at',
-  phone: '+43 677 636 91 485',
+  email: 'slovoschule1@proton.me',
   // Улица и индекс неизвестны — пока null, на сайте показывается только город.
   address: {
     street: null as string | null,
@@ -28,6 +27,3 @@ export const site = {
     { label: 'Telegram', url: 'https://t.me/slovosprachen' },
   ],
 };
-
-/** Номер телефона для ссылки tel: — без пробелов. */
-export const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;

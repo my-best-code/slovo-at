@@ -38,7 +38,6 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
     '',
     `- ${site.legalName}, ${site.address.city}, Österreich`,
     `- E-Mail: ${site.email}`,
-    `- Telefon: ${site.phone}`,
     ...site.socials.map((social) => `- ${social.label}: ${social.url}`),
     `- Impressum: ${absolute('/de/impressum/', siteUrl)}`,
     '',

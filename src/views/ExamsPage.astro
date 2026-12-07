@@ -26,5 +26,5 @@ const cover = await picture(exams.cover.image, exams.cover.alt, 1600, '100vw');
       <ExamCards items={exams.items} />
     </div>
   </section>
-  <ContactStrip {...contactStripProps(lang, { withPhone: true })} />
+  <ContactStrip {...contactStripProps(lang)} />
 </BaseLayout>

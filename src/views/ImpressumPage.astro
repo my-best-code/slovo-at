@@ -2,7 +2,7 @@
 // Здесь только известные данные. Для e.U. обязательны ещё имя владельца, Firmenbuchnummer
 // и Firmenbuchgericht, а при наличии — UID, палата и Gewerbebehörde: добавить, когда друг их пришлёт.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { phoneHref, site } from '../data/site';
+import { site } from '../data/site';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -35,8 +35,6 @@ const { lang } = Astro.props;
     <dl>
       <dt>E-Mail</dt>
       <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-      <dt>Telefon</dt>
-      <dd><a href={phoneHref}>{site.phone}</a></dd>
       <dt>Unternehmensgegenstand</dt>
       <dd>Sprachschule: Deutschunterricht online und Vorbereitung auf Deutschprüfungen</dd>
       <dt>Rechtsform</dt>

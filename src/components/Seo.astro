@@ -45,7 +45,6 @@ const organization = {
   url: absolute('/', Astro.site),
   description: getDict(lang).home.meta.description,
   email: site.email,
-  telephone: site.phone,
   address: {
     '@type': 'PostalAddress',
     ...(site.address.street && { streetAddress: site.address.street }),

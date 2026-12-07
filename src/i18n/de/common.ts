@@ -36,7 +36,6 @@ export const common: Dict['common'] = {
   socialsLabel: "Soziale Netzwerke",
   booking: {
     title: "Zum Unterricht anmelden",
-    phoneLabel: "Telefon:",
     emailLabel: "E-Mail:",
     socialsLabel: "Wir in den sozialen Netzwerken:",
     form: {
@@ -63,7 +62,6 @@ export const common: Dict['common'] = {
     titleAll: "Bei allen Fragen erreichen Sie uns auf dem Weg, der Ihnen am besten passt:",
     title: "Kontaktieren Sie uns auf dem Weg, der Ihnen am besten passt:",
     emailLabel: "E-Mail:",
-    phoneLabel: "Telefon:"
   },
   more: "Mehr erfahren",
   thanks: {
