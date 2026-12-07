@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoCover from '../components/PhotoCover';
-import { phoneHref, site } from '../data/site';
+import { site } from '../data/site';
 import { getDict, type Lang } from '../i18n';
 import { picture } from '../lib/images';
 
@@ -19,7 +19,6 @@ const cover = await picture(contacts.cover.image, contacts.cover.alt, 1600, '100
   <section class="section">
     <div class="container contacts">
       <p class="contacts__links">
-        <a href={phoneHref}>{site.phone}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
       <p class="contacts__text">{contacts.text}</p>

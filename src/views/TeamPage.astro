@@ -31,5 +31,5 @@ const members = await Promise.all(
       {members.map((member) => <TeamMember name={member.name} role={member.role} picture={member.picture} bio={member.bio} quote={member.quote} />)}
     </div>
   </section>
-  <ContactStrip {...contactStripProps(lang, { withPhone: true })} />
+  <ContactStrip {...contactStripProps(lang)} />
 </BaseLayout>

@@ -18,7 +18,6 @@ export const common = {
   // Блок «Записаться на занятия» с формой (главная, групповые курсы, /book/).
   booking: {
     title: 'Записаться на занятия',
-    phoneLabel: 'Телефон:',
     emailLabel: 'Почта:',
     socialsLabel: 'Мы в соцсетях:',
     form: {
@@ -46,7 +45,6 @@ export const common = {
     titleAll: 'По всем вопросам свяжитесь с нами любым удобным способом:',
     title: 'Свяжитесь с нами любым удобным способом:',
     emailLabel: 'E-mail:',
-    phoneLabel: 'Телефон:',
   },
   more: 'Подробнее',
   thanks: {
