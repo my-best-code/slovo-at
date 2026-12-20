@@ -9,6 +9,7 @@ npm install
 npm run dev            # http://localhost:4321
 npm run build          # сборка в dist/
 npm run check:launch   # сборка + проверка, что не осталось заглушек [PLATZHALTER …]
+node scripts/check-winter.mjs  # проверка границы дат зимнего оформления
 ```
 
 Нужен Node 24 (см. `.nvmrc`).
@@ -48,6 +49,14 @@ npm run check:launch   # сборка + проверка, что не остал
 - Google Search Console: подтвердить домен TXT-записью, отправить `https://slovo.at/sitemap-index.xml`.
 - Bing Webmaster Tools: импортировать сайт из Search Console. На поиск Bing опирается ChatGPT.
 - Аналитика — по решению владельца. Если выбрана аналитика с cookies, нужен баннер согласия и раздел в Datenschutz.
+
+## Зимнее оформление (снег)
+
+Снег и белые оконные рисунки на фотографиях работают до `2027-01-14` включительно (время Зальцбурга, `winter.until` в `src/data/site.ts`). На страницах Impressum и Datenschutz снега нет. После указанной даты снег перестаёт показываться сам, а следующая сборка выходит уже без него.
+
+- **Выключить раньше срока:** поставить `winter: { until: null }` в `src/data/site.ts`, затем вмержить PR `dev` → `main` (деплой ~1 минута, кэш GitHub Pages — до 10 минут). После мержа убедиться, что запустился workflow `Deploy` в GitHub Actions; если нет — запустить вручную (`Actions → Deploy → Run workflow`).
+- **Продлить / следующая зима:** поставить новую дату `YYYY-MM-DD` в `winter.until` в `src/data/site.ts`.
+- **Удалить насовсем:** удалить папку `src/winter/`, файл `scripts/check-winter.mjs`, импорт `Winter` и строку `{!canonicalLang && <Winter />}` в `src/layouts/BaseLayout.astro`, поле `winter` в `src/data/site.ts`, а также эти разделы в `README.md` и `CLAUDE.md`.
 
 ## Правки, деплой, откат
 
