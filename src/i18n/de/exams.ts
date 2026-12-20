@@ -7,7 +7,8 @@ export const exams: Dict['exams'] = {
     description: "Online-Vorbereitung auf Deutschprüfungen: Goethe-Zertifikat, ÖSD, ÖIF und telc – für Aufenthaltstitel, Staatsbürgerschaft, Studium und Beruf."
   },
   cover: {
-    title: "Prüfungsvorbereitung",
+    // \u00ad — место переноса: на узком телефоне слово шире экрана.
+    title: "Prüfungs\u00advorbereitung",
     image: "library",
     alt: "Treppe zwischen Bücherregalen in einer Bibliothek"
   },

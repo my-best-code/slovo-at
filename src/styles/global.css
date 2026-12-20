@@ -26,7 +26,7 @@
   /* Роли. В светлой теме часть значений повторяет цвета выше, в тёмной они расходятся. */
   --color-rule: #1c2226; /* сильная линейка: шапка, заголовки секций, рамка формы, контурная кнопка */
   --color-plate: #1c2226; /* сплошная плашка: «Контакты», выбранный язык, контурная кнопка под курсором */
-  --color-field-border: #d5cfc4; /* границы полей формы */
+  --color-field-border: #8f887a; /* границы полей формы: 3.3:1, видно, где поле */
   --color-button-hover: #1e3336; /* кнопка под курсором */
   --color-accent-deep: #7e373c; /* бордовые заливки и линейки: подвал, цитата, «Контакты» в меню */
   --color-on-deep: #faf8f4; /* текст на глубокой патине и на бордовом */
@@ -166,6 +166,12 @@ img {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* На патине и фото бордовая рамка фокуса не видна. Мобильное меню — ниже, в своём @media. */
+.site-footer :focus-visible,
+.cover :focus-visible {
+  outline-color: var(--color-nav-mobile-active);
 }
 
 .container {
@@ -425,8 +431,13 @@ img {
     color: var(--color-on-deep);
   }
 
+  .site-nav a:hover,
   .site-nav a[aria-current='page'] {
     color: var(--color-nav-mobile-active);
+  }
+
+  .site-nav :focus-visible {
+    outline-color: var(--color-nav-mobile-active);
   }
 
   .site-nav .site-nav__cta {
@@ -1151,13 +1162,13 @@ img {
   border-color: transparent;
 }
 
-/* В светлой теме подсказка и автозаполнение — как в браузере. В тёмной подсказка сливается с фоном, а автозаполнение синее. */
-@media (prefers-color-scheme: dark) {
-  .field ::placeholder {
-    color: var(--color-text-muted);
-    opacity: 1;
-  }
+.field ::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
 
+/* Автозаполнение Chrome в тёмной теме синее, в светлой остаётся как в браузере. */
+@media (prefers-color-scheme: dark) {
   .field input:autofill {
     box-shadow: inset 0 0 0 100vmax var(--color-blue-deep);
     -webkit-text-fill-color: var(--color-text);
