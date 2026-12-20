@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 interface Link {
   label: string;
@@ -23,9 +23,11 @@ interface Props {
   menuLabel: string;
   navLabel: string;
   languageLabel: string;
+  /** Переключатель темы (слот из BaseLayout). */
+  theme?: ReactNode;
 }
 
-export default function Header({ siteName, homeHref, links, cta, langs, menuLabel, navLabel, languageLabel }: Props) {
+export default function Header({ siteName, homeHref, links, cta, langs, menuLabel, navLabel, languageLabel, theme }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -58,8 +60,8 @@ export default function Header({ siteName, homeHref, links, cta, langs, menuLabe
                 {cta.label}
               </a>
             </li>
-            {langs.length > 1 && (
-              <li>
+            <li className="site-nav__tools">
+              {langs.length > 1 && (
                 <ul className="lang-switch" aria-label={languageLabel}>
                   {langs.map((lang) => (
                     <li key={lang.code}>
@@ -69,8 +71,9 @@ export default function Header({ siteName, homeHref, links, cta, langs, menuLabe
                     </li>
                   ))}
                 </ul>
-              </li>
-            )}
+              )}
+              {theme}
+            </li>
           </ul>
         </nav>
       </div>

@@ -2,6 +2,8 @@
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import ThemeScript from '../components/ThemeScript.astro';
+import ThemeSwitch from '../components/ThemeSwitch';
 import Winter from '../winter/Winter.astro';
 import { site } from '../data/site';
 import { defaultLang, getDict, languages, langs, localePath, type Lang } from '../i18n';
@@ -48,10 +50,10 @@ const langLinks = langs.map((code) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* Тёмная тема: фон до загрузки стилей и цвет панели браузера. Цвета те же, что --color-bg в global.css. */}
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#161c1e" media="(prefers-color-scheme: dark)" />
+    {/* Фон до загрузки стилей и цвет панели браузера: их меняет ThemeScript. Цвета те же, что --color-bg в global.css. */}
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#faf8f4" data-light="#faf8f4" data-dark="#161c1e" />
+    <ThemeScript />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
     <meta name="generator" content={Astro.generator} />
     <Seo title={title} description={description} lang={lang} path={path} image={image} noindex={noindex} canonicalLang={canonicalLang} jsonLd={jsonLd} />
@@ -61,7 +63,7 @@ const langLinks = langs.map((code) => ({
     {!canonicalLang && <Winter />}
     {/* Меню-«бургер» нужен только на узких экранах, поэтому JS грузится только там. */}
     <Header
-      client:media="(max-width: 980px)"
+      client:media="(max-width: 1139px)"
       siteName={site.name}
       homeHref={pageHref('/', lang)}
       links={links}
@@ -70,7 +72,10 @@ const langLinks = langs.map((code) => ({
       menuLabel={common.menu}
       navLabel={common.navLabel}
       languageLabel={common.languageLabel}
-    />
+    >
+      <ThemeSwitch slot="theme" label={common.theme.label} options={common.theme.options} />
+    </Header>
+    <script is:inline>document.dispatchEvent(new Event('theme-switch-ready'));</script>
     <main id="main">
       <slot />
     </main>

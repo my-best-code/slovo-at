@@ -1,0 +1,54 @@
+---
+// Тема: светлая, тёмная или как в системе. Скрипт стоит в <head> и срабатывает до первой отрисовки,
+// чтобы страница не мигала чужой темой. Пишет data-theme на <html>, по нему работают стили.
+// В браузере храним только явный выбор (localStorage, «theme»); «Авто» стирает запись.
+// Это описано в DatenschutzPage.astro: меняете хранение — меняйте и текст там.
+// Без JavaScript сайт светлый, а переключатель скрыт.
+---
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const read = () => {
+      try {
+        const saved = localStorage.getItem('theme');
+        return saved === 'light' || saved === 'dark' ? saved : 'auto';
+      } catch {
+        return 'auto';
+      }
+    };
+    let choice = read();
+
+    const show = () => {
+      const theme = choice === 'auto' ? (system.matches ? 'dark' : 'light') : choice;
+      root.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = theme;
+      const bar = document.querySelector('meta[name="theme-color"]');
+      bar.content = bar.dataset[theme];
+      const input = document.querySelector(`.theme-switch input[value="${choice}"]`);
+      if (input) input.checked = true;
+    };
+    const refresh = () => {
+      choice = read();
+      show();
+    };
+
+    show();
+    system.addEventListener('change', show);
+    document.addEventListener('theme-switch-ready', show);
+    addEventListener('pageshow', (event) => event.persisted && refresh()); // кнопка «Назад»
+    addEventListener('storage', refresh); // другая вкладка
+    document.addEventListener('change', (event) => {
+      if (!event.target.matches('.theme-switch input')) return;
+      choice = event.target.value;
+      try {
+        if (choice === 'auto') localStorage.removeItem('theme');
+        else localStorage.setItem('theme', choice);
+      } catch {
+        // Хранилище закрыто: выбор действует до перехода на другую страницу.
+      }
+      show();
+    });
+  })();
+</script>
