@@ -23,6 +23,21 @@
   --color-on-accent: #ffffff;
   --color-nav-mobile-active: #dca5a9;
 
+  /* Роли. В светлой теме часть значений повторяет цвета выше, в тёмной они расходятся. */
+  --color-rule: #1c2226; /* сильная линейка: шапка, заголовки секций, рамка формы, контурная кнопка */
+  --color-plate: #1c2226; /* сплошная плашка: «Контакты», выбранный язык, контурная кнопка под курсором */
+  --color-field-border: #8f887a; /* границы полей формы: 3.3:1, видно, где поле */
+  --color-button-hover: #1e3336; /* кнопка под курсором */
+  --color-accent-deep: #7e373c; /* бордовые заливки и линейки: подвал, цитата, «Контакты» в меню */
+  --color-on-deep: #faf8f4; /* текст на глубокой патине и на бордовом */
+  --color-on-deep-muted: rgb(250 248 244 / 0.82);
+  --color-on-deep-border: rgb(250 248 244 / 0.32);
+  --color-on-photo: #ffffff; /* текст на обложках */
+  --color-photo-shade-top: rgb(28 34 38 / 0.52); /* затемнение обложек под текстом */
+  --color-photo-shade-bottom: rgb(30 51 54 / 0.78);
+  --color-selection: rgb(126 55 60 / 0.18);
+  --photo-filter: none; /* светлые фото курсов */
+
   --font-serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -37,6 +52,45 @@
   --shadow: none;
 
   color-scheme: light;
+}
+
+/*
+  Тёмная тема — то же кафе вечером: тёплый светлый текст на тёмной патине.
+  Включается по настройке системы, без переключателя: в браузере ничего не храним (Datenschutz).
+  Новый цвет добавляем в оба набора.
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #161c1e;
+    --color-cream: #1c2325;
+    --color-surface: #222a2c;
+    --color-text: #ece7dd;
+    --color-text-muted: #aeb7b5;
+    --color-border: #3d484a;
+    --color-blue: #8fc3bf;
+    --color-blue-deep: #1e3336;
+    --color-blue-tint: #1a2628;
+    --color-accent: #dca5a9;
+    --color-accent-strong: #8fc3bf;
+    --color-accent-tint: #2e2325;
+    --color-on-accent: #14201f;
+
+    --color-rule: #8b8a80; /* цвет текста в линейках режет глаз */
+    --color-plate: #d3ccbe; /* бумага под лампой: тише, чем текст */
+    --color-field-border: #6a7776; /* 3.2:1 к карточке формы */
+    --color-button-hover: #a9d5d1; /* светлее, а не темнее: текст на кнопке тёмный */
+    --color-accent-deep: #8e474d;
+    --color-on-deep: #ece7dd;
+    --color-on-deep-muted: rgb(236 231 221 / 0.82);
+    --color-on-deep-border: rgb(236 231 221 / 0.32);
+    --color-on-photo: #f4efe6;
+    --color-photo-shade-top: rgb(22 28 30 / 0.62);
+    --color-photo-shade-bottom: rgb(24 38 41 / 0.84);
+    --color-selection: rgb(220 165 169 / 0.22);
+    --photo-filter: brightness(0.78) sepia(0.15); /* белые стены — как бумага под лампой */
+
+    color-scheme: dark;
+  }
 }
 
 *,
@@ -67,7 +121,7 @@ body {
 }
 
 ::selection {
-  background: rgb(126 55 60 / 0.18);
+  background: var(--color-selection);
 }
 
 h1,
@@ -112,6 +166,12 @@ img {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* На патине и фото бордовая рамка фокуса не видна. Мобильное меню — ниже, в своём @media. */
+.site-footer :focus-visible,
+.cover :focus-visible {
+  outline-color: var(--color-nav-mobile-active);
 }
 
 .container {
@@ -167,19 +227,19 @@ img {
 }
 
 .button:hover {
-  background: var(--color-blue-deep);
+  background: var(--color-button-hover);
 }
 
 .button--ghost {
   background: transparent;
   color: var(--color-text);
-  box-shadow: inset 0 0 0 1px var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
 }
 
 .button--ghost:hover {
-  background: var(--color-text);
+  background: var(--color-plate);
   color: var(--color-bg);
-  box-shadow: inset 0 0 0 1px var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-plate);
 }
 
 /* ---------- Секции ---------- */
@@ -200,7 +260,7 @@ img {
   text-align: left;
   font-size: clamp(1.85rem, 3.6vw, 2.5rem);
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid var(--color-text);
+  border-bottom: 1px solid var(--color-rule);
   margin-bottom: 2.5rem;
 }
 
@@ -221,7 +281,7 @@ img {
   top: 0;
   z-index: 10;
   background: var(--color-bg);
-  border-bottom: 1px solid var(--color-text);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .site-header__inner {
@@ -281,7 +341,7 @@ img {
 }
 
 .site-nav .site-nav__cta {
-  background: var(--color-text);
+  background: var(--color-plate);
   color: var(--color-bg);
   padding: 0.5rem 1.15rem;
   text-decoration: none;
@@ -289,8 +349,8 @@ img {
 
 .site-nav .site-nav__cta:hover,
 .site-nav .site-nav__cta[aria-current='page'] {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--color-accent-deep);
+  color: var(--color-on-deep);
   text-decoration: none;
 }
 
@@ -319,7 +379,7 @@ img {
 }
 
 .site-nav .lang-switch a[aria-current='true'] {
-  background: var(--color-text);
+  background: var(--color-plate);
   color: var(--color-bg);
 }
 
@@ -368,19 +428,24 @@ img {
   .site-nav a {
     display: block;
     padding: 0.75rem 0;
-    color: var(--color-bg);
+    color: var(--color-on-deep);
   }
 
+  .site-nav a:hover,
   .site-nav a[aria-current='page'] {
     color: var(--color-nav-mobile-active);
+  }
+
+  .site-nav :focus-visible {
+    outline-color: var(--color-nav-mobile-active);
   }
 
   .site-nav .site-nav__cta {
     display: flex;
     margin-top: 0.75rem;
     width: 100%;
-    background: var(--color-accent);
-    color: var(--color-bg);
+    background: var(--color-accent-deep);
+    color: var(--color-on-deep);
   }
 
   .site-nav .lang-switch {
@@ -388,20 +453,20 @@ img {
     flex-direction: row;
     gap: 0;
     margin-top: 1rem;
-    border-color: rgb(250 248 244 / 0.32);
+    border-color: var(--color-on-deep-border);
   }
 
   .site-nav .lang-switch a {
     padding: 0.35rem 0.9rem;
-    color: var(--color-bg);
+    color: var(--color-on-deep);
   }
 
   .site-nav .lang-switch a + a {
-    border-left-color: rgb(250 248 244 / 0.32);
+    border-left-color: var(--color-on-deep-border);
   }
 
   .site-nav .lang-switch a[aria-current='true'] {
-    background: var(--color-bg);
+    background: var(--color-on-deep);
     color: var(--color-blue-deep);
   }
 }
@@ -415,7 +480,7 @@ img {
 }
 
 .home-hero__header {
-  border-top: 1px solid var(--color-text);
+  border-top: 1px solid var(--color-rule);
   padding-top: 1.5rem;
 }
 
@@ -476,7 +541,7 @@ img {
   aspect-ratio: 21 / 8;
   object-fit: cover;
   object-position: center 44%;
-  border-top: 1px solid var(--color-text);
+  border-top: 1px solid var(--color-rule);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -657,7 +722,7 @@ img {
   display: grid;
   align-items: center;
   overflow: hidden;
-  color: #fff;
+  color: var(--color-on-photo);
   background: var(--color-blue-deep);
 }
 
@@ -685,7 +750,7 @@ img {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(rgb(28 34 38 / 0.52), rgb(30 51 54 / 0.78));
+  background: linear-gradient(var(--color-photo-shade-top), var(--color-photo-shade-bottom));
 }
 
 .cover__content {
@@ -701,7 +766,7 @@ img {
 .cover__title {
   font-style: italic;
   font-weight: 400;
-  color: #fff;
+  color: var(--color-on-photo);
   text-shadow: 0 2px 20px rgb(0 0 0 / 0.25);
 }
 
@@ -715,7 +780,7 @@ img {
 }
 
 .cover a {
-  color: #fff;
+  color: var(--color-on-photo);
 }
 
 .cover p {
@@ -789,6 +854,7 @@ img {
   object-fit: cover;
   border: 1px solid var(--color-border);
   border-radius: 0;
+  filter: var(--photo-filter);
 }
 
 @media (max-width: 860px) {
@@ -820,7 +886,7 @@ img {
   padding: 1.75rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-top: 2px solid var(--color-text);
+  border-top: 2px solid var(--color-rule);
   border-radius: 0;
 }
 
@@ -885,7 +951,7 @@ img {
 .member__quote {
   margin: 1.75rem 0 0;
   padding: 1.5rem 1.75rem;
-  border-left: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-accent-deep);
   border-radius: 0;
   background: var(--color-cream);
   font-family: var(--font-serif);
@@ -955,7 +1021,7 @@ img {
 }
 
 .service-card:hover {
-  border-color: var(--color-text);
+  border-color: var(--color-rule);
 }
 
 .service-card__image {
@@ -1060,7 +1126,7 @@ img {
   gap: 1rem;
   padding: clamp(1.25rem, 4vw, 2rem);
   background: var(--color-surface);
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-rule);
   border-radius: 0;
 }
 
@@ -1082,7 +1148,7 @@ img {
 .field textarea {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-field-border);
   border-radius: var(--radius);
   background: var(--color-bg);
   color: var(--color-text);
@@ -1094,6 +1160,20 @@ img {
   outline: 2px solid var(--color-blue);
   outline-offset: 0;
   border-color: transparent;
+}
+
+.field ::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* Автозаполнение Chrome в тёмной теме синее, в светлой остаётся как в браузере. */
+@media (prefers-color-scheme: dark) {
+  .field input:autofill {
+    box-shadow: inset 0 0 0 100vmax var(--color-blue-deep);
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-text);
+  }
 }
 
 .field--choices {
@@ -1178,8 +1258,8 @@ img {
 
 .site-footer {
   background: var(--color-blue-deep);
-  color: rgb(250 248 244 / 0.82);
-  border-top: 2px solid var(--color-accent);
+  color: var(--color-on-deep-muted);
+  border-top: 2px solid var(--color-accent-deep);
   padding-block: 2.5rem;
   font-size: 0.9375rem;
 }
@@ -1203,5 +1283,5 @@ img {
 }
 
 .site-footer a {
-  color: var(--color-bg);
+  color: var(--color-on-deep);
 }
