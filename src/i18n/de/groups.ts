@@ -12,18 +12,6 @@ export const groups: Dict['groups'] = {
     alt: "Heller Raum: Regal mit Bilderrahmen und Holzschale"
   },
   lead: "Online-Deutschkurse von überall in Europa, die Sie inspirieren, Deutsch zu lernen – und zwar mit Freude!",
-  announcement: {
-    title: "Aktuell:",
-    lines: [
-      "Reguläre [Gruppenkurse](/groups/):",
-      "**B2.1** Montag und Mittwoch, 9:15–10:45, ab 6. Juli",
-      "**B1+** Wiederholung und Festigung des Niveaus B1, Dienstag und Donnerstag, 9:15–10:45, ab 7. Juli"
-    ],
-    button: {
-      label: "Mehr erfahren",
-      path: "#courses"
-    }
-  },
   courses: [
     {
       title: "Gruppenkurs: Standard",

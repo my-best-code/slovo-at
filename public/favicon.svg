@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    rect { fill: #9a3b26; }
-    text { fill: #ffffff; }
-    @media (prefers-color-scheme: dark) { rect { fill: #e2876f; } text { fill: #161513; } }
+    rect { fill: #7e373c; }
+    text { fill: #faf8f4; }
+    @media (prefers-color-scheme: dark) { rect { fill: #d8a3a7; } text { fill: #1c2226; } }
   </style>
-  <rect width="64" height="64" rx="14" />
-  <text x="32" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="600">S</text>
+  <rect width="64" height="64" rx="4" />
+  <text x="32" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-style="italic" font-weight="500">S</text>
 </svg>
