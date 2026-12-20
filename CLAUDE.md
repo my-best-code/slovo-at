@@ -10,6 +10,7 @@
 - `npm run dev` — локальный предпросмотр на http://localhost:4321
 - `npm run build` — проверка типов (`astro check`) и сборка в `dist/`
 - `npm run check:launch` — сборка и проверка, что в сайте не осталось заглушек `[PLATZHALTER …]`
+- `node scripts/check-winter.mjs` — проверка границы дат зимнего оформления
 
 ## Где что лежит
 
@@ -26,6 +27,7 @@
 | `<head>`: title, canonical, hreflang, Open Graph, JSON-LD | `src/components/Seo.astro` |
 | Шаблон страницы | `src/layouts/BaseLayout.astro` |
 | Цвета, шрифты (Literata, IBM Plex Sans, IBM Plex Mono), отступы | `src/styles/global.css` (переменные в `:root`), шрифты — `src/styles/fonts.css` (`@fontsource*`) |
+| Зимнее оформление (снег) | `src/winter/`, дата выключения — `winter.until` в `src/data/site.ts` |
 | Редиректы со старых адресов Tilda | `redirects` в `astro.config.mjs` |
 | robots.txt, llms.txt | `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` (собираются из словарей) |
 
@@ -62,6 +64,15 @@
 
 - `main` — то, что на сайте. Напрямую в `main` не коммитим.
 - `dev` — новая версия сайта. Работаем здесь, в `main` попадает через pull request `dev` → `main`.
+
+## Зимнее оформление
+
+- Управляется полем `site.winter.until` в `src/data/site.ts` (`'2027-01-14'`, часовой пояс `Europe/Vienna`); `null` выключает снег. На страницах с `canonicalLang` (Impressum, Datenschutz) не выводится. Скрипт ничего не сохраняет в браузере и не обращается к внешним серверам, поэтому `DatenschutzPage.astro` менять не нужно.
+- **Удалить насовсем:** папку `src/winter/`, `scripts/check-winter.mjs`, импорт `Winter` и строку `{!canonicalLang && <Winter />}` в `src/layouts/BaseLayout.astro`, поле `winter` в `src/data/site.ts`, строки в `README.md` и `CLAUDE.md`.
+- **Важно не сломать:**
+  - в `src/winter/layer.ts` оставляем `import css from './winter.css?inline'`, чтобы Astro не встраивал стили снега в `<head>` каждой страницы;
+  - не превращаем `src/winter/` в React-островок (`client:*`), чтобы не тащить React на десктоп;
+  - при изменении ширины или кегля заголовка обложек нужно перепроверить `--clear-x` и `--clear-y` в `src/winter/winter.css`.
 
 ## Деплой и откат
 

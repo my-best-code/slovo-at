@@ -1,0 +1,296 @@
+/* Зимнее оформление. Грузится отдельно, только пока снег включён.
+   Двигаются только translate, rotate и opacity: без раскладки и перерисовки. */
+.winter {
+  --winter-snow: #c6d5d2; /* за текстом: серый текст 4.63:1 */
+  --winter-heart: #e6cccd; /* 4.64:1 */
+  pointer-events: none;
+  user-select: none;
+  animation: winter-in 2.5s ease-in-out both;
+}
+.winter.is-continued {
+  animation-duration: 0.6s;
+}
+.winter svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.winter-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* Небо: над заливкой секций, под их содержимым. Подвал и обложки закрывают его целиком. */
+/* 100vh, а не inset: адресная строка телефона прячется при прокрутке, снег не должен прыгать. */
+.winter-sky {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  z-index: 0;
+}
+.winter-sky ~ main .container {
+  position: relative;
+  z-index: 1;
+}
+.winter-sky ~ .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Окно: снег, игрушки и сугроб на фотографии. */
+.winter-window {
+  --winter-snow: #fff;
+  --winter-heart: #fff;
+  --winter-tree: rgb(255 255 255 / 0.3);
+  --winter-tree-shade: rgb(255 255 255 / 0.85);
+  --winter-tree-snow: #fff;
+  --winter-trunk: rgb(255 255 255 / 0.75);
+  --winter-indigo: rgb(255 255 255 / 0.3);
+  --winter-indigo-shade: rgb(255 255 255 / 0.16);
+  --winter-rose: rgb(255 255 255 / 0.3);
+  --winter-rose-shade: rgb(255 255 255 / 0.16);
+  --winter-straw: rgb(255 255 255 / 0.3);
+  --winter-straw-shade: rgb(255 255 255 / 0.9);
+  --winter-icing: #fff;
+  --winter-thread: rgb(255 255 255 / 0.85);
+  --toy: 76px;
+  --tree: 112px;
+  --every: 13s;
+  --thread-scale: 1;
+  --visit-toy: winter-hang;
+  --visit-tree: winter-stand;
+  position: relative;
+  overflow: hidden;
+}
+.home-hero__media:has(> .winter-window) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.home-hero__media > :is(.home-hero__img, .winter-window) {
+  grid-area: 1 / 1;
+}
+.cover > .winter-window {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+/* Белый снег не должен проходить за белым текстом обложки. */
+.cover .winter-snow {
+  position: absolute;
+  inset: 0;
+  /* Прямоугольник в середине всегда чистый; на узком экране остаются полосы сверху и снизу. */
+  mask-image:
+    linear-gradient(90deg, #000, transparent calc(50% - var(--clear-x)), transparent calc(50% + var(--clear-x)), #000),
+    linear-gradient(#000, transparent calc(50% - var(--clear-y)), transparent calc(50% + var(--clear-y)), #000);
+}
+.cover--page {
+  --clear-x: 23rem;
+  --clear-y: 4.5rem;
+}
+.cover--block {
+  --clear-x: 25rem;
+  --clear-y: calc(50% - var(--section-space));
+}
+/* Сугроб: дальний слой — полупрозрачный снег, ближний — цвет страницы, фото «тает» в бумагу. */
+.winter .winter-drift {
+  position: absolute;
+  bottom: -1px;
+  left: -6%;
+  width: 112%;
+  height: clamp(14px, 2.6vw, 34px);
+  --winter-drift: var(--color-bg);
+}
+.winter .winter-drift.is-far {
+  height: clamp(22px, 4.4vw, 60px);
+  opacity: 0.5;
+  scale: -1 1;
+}
+
+.winter-wind {
+  position: absolute;
+  inset: 0;
+  animation: winter-sway var(--sway-time) ease-in-out calc(var(--sway-delay) - var(--winter-now)) infinite alternate;
+}
+.winter-flake {
+  position: absolute;
+  top: -32px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  animation: winter-fall var(--fall) linear calc(var(--delay) - var(--winter-now)) infinite both;
+}
+.winter-flake svg {
+  rotate: var(--angle);
+}
+.winter-sky .winter-flake {
+  animation-name: winter-melt;
+}
+.winter-stage .winter-heart {
+  animation-name: winter-heart;
+  animation-duration: calc(var(--fall) / 0.6);
+}
+@keyframes winter-fall {
+  to {
+    translate: 0 calc(32px + var(--drop) * 1cqh);
+  }
+}
+@keyframes winter-melt {
+  72% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 calc(32px + var(--drop) * 1cqh);
+    opacity: 0;
+  }
+}
+@keyframes winter-heart {
+  50% {
+    opacity: 1;
+  }
+  60%,
+  to {
+    translate: 0 calc(32px + var(--drop) * 1cqh);
+    opacity: 0;
+  }
+}
+@keyframes winter-sway {
+  from {
+    translate: calc(var(--sway) * -1) 0;
+  }
+  to {
+    translate: var(--sway) 0;
+  }
+}
+
+.winter-guest {
+  --size: var(--toy);
+  position: absolute;
+  top: 0;
+  left: calc(6px + (100% - var(--size) - 12px) * var(--place));
+  width: var(--size);
+  transform-origin: 50% 0;
+  animation:
+    var(--visit-toy) calc(var(--every) * 6) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--turn) * var(--every) - var(--winter-now)) infinite
+      both,
+    winter-swing var(--swing-time) ease-in-out infinite alternate;
+}
+.winter-guest svg {
+  height: var(--size);
+  margin-top: calc(var(--size) * -0.045);
+}
+.winter-thread {
+  display: block;
+  width: 1.5px;
+  height: calc(var(--thread) * var(--thread-scale));
+  margin: 0 auto;
+  background: var(--winter-thread);
+}
+.winter-guest.is-tree {
+  --size: var(--tree);
+  top: auto;
+  bottom: 4px;
+  transform-origin: 50% 100%;
+  animation-name: var(--visit-tree), winter-swing;
+}
+.is-tree .winter-thread {
+  display: none;
+}
+@keyframes winter-hang {
+  0%,
+  27%,
+  to {
+    translate: 0 calc(-100% - 4px);
+  }
+  4%,
+  23% {
+    translate: 0 0;
+  }
+}
+@keyframes winter-stand {
+  0%,
+  27%,
+  to {
+    translate: 0 calc(100% + 8px);
+  }
+  4%,
+  23% {
+    translate: 0 0;
+  }
+}
+@keyframes winter-hang-narrow {
+  0%,
+  14.2%,
+  to {
+    translate: 0 calc(-100% - 4px);
+  }
+  2.6%,
+  11.6% {
+    translate: 0 0;
+  }
+}
+@keyframes winter-stand-narrow {
+  0%,
+  14.2%,
+  to {
+    translate: 0 calc(100% + 8px);
+  }
+  2.6%,
+  11.6% {
+    translate: 0 0;
+  }
+}
+@keyframes winter-swing {
+  from {
+    rotate: calc(var(--swing) * -1);
+  }
+  to {
+    rotate: var(--swing);
+  }
+}
+@keyframes winter-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .winter-window {
+    --toy: 40px;
+    --tree: 52px;
+    --every: 20s;
+    --thread-scale: 0.4;
+    --visit-toy: winter-hang-narrow;
+    --visit-tree: winter-stand-narrow;
+  }
+  .cover--block .winter-window {
+    --thread-scale: 0.12;
+  } /* заголовок начинается сразу под верхним отступом */
+  .winter-sky .winter-flake:nth-child(2n) {
+    display: none;
+  }
+  .winter-window .winter-flake:nth-child(3n) {
+    display: none;
+  }
+}
+[data-winter-asleep] .winter * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter,
+  .winter * {
+    animation: none !important;
+  }
+  .winter-flake {
+    translate: 0 calc(32px + var(--rest) * 1cqh);
+  }
+  .winter-guest ~ .winter-guest ~ .winter-guest {
+    display: none;
+  }
+}
+@media print, (forced-colors: active) {
+  .winter {
+    display: none;
+  }
+}

@@ -9,6 +9,8 @@ export const site = {
   // Для JSON-LD: языковая школа — это EducationalOrganization.
   schemaType: 'EducationalOrganization',
   email: 'slovoschule1@proton.me',
+  // Последний день снега на сайте (время Зальцбурга), null — выключить.
+  winter: { until: '2027-01-14' as string | null },
   // Улица и индекс неизвестны — пока null, на сайте показывается только город.
   address: {
     street: null as string | null,

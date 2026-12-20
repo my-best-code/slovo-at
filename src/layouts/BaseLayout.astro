@@ -2,6 +2,7 @@
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import Winter from '../winter/Winter.astro';
 import { site } from '../data/site';
 import { defaultLang, getDict, languages, langs, localePath, type Lang } from '../i18n';
 import type { ImageKey } from '../lib/images';
@@ -53,6 +54,7 @@ const langLinks = langs.map((code) => ({
   </head>
   <body>
     <a class="skip-link" href="#main">{common.skipLink}</a>
+    {!canonicalLang && <Winter />}
     {/* Меню-«бургер» нужен только на узких экранах, поэтому JS грузится только там. */}
     <Header
       client:media="(max-width: 980px)"

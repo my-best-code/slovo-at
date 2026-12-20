@@ -1,0 +1,16 @@
+---
+// Зимнее оформление. Выключить: winter.until в src/data/site.ts. Удалить: см. README.
+import { site } from '../data/site';
+import { inSeason } from './season';
+
+const { until } = site.winter;
+---
+
+{inSeason(until, new Date()) && (
+  <>
+    <div class="winter winter-sky" data-until={until} aria-hidden="true"></div>
+    <script>
+      import './start';
+    </script>
+  </>
+)}
