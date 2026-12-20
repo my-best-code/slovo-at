@@ -14,6 +14,7 @@ export const common = {
   ],
   navCta: { label: 'Контакты', path: '/contacts/' },
   languageLabel: 'Язык',
+  theme: { label: 'Тема сайта', options: { light: 'Светлая', auto: 'Авто, как в системе', dark: 'Тёмная' } },
   socialsLabel: 'Соц. сети',
   // Блок «Записаться на занятия» с формой (главная, групповые курсы, /book/).
   booking: {

@@ -33,6 +33,7 @@ export const common: Dict['common'] = {
     path: "/contacts/"
   },
   languageLabel: "Sprache",
+  theme: { label: "Farbschema", options: { light: "Hell", auto: "Automatisch, wie im System", dark: "Dunkel" } },
   socialsLabel: "Soziale Netzwerke",
   booking: {
     title: "Zum Unterricht anmelden",
