@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeHero from '../components/HomeHero';
-import Announcement from '../components/Announcement';
 import FeatureGrid from '../components/FeatureGrid';
 import Reviews from '../components/Reviews';
 import PhotoCover from '../components/PhotoCover';
@@ -19,8 +18,9 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const { home } = getDict(lang);
+const { common, home, ueber } = getDict(lang);
 
+const heroSalzburg = await picture('salzburg', ueber.cover.alt, 1400, '100vw');
 const aboutPicture = await picture(home.about.image, home.about.alt, 1600, '100vw');
 const services = await serviceCardsProps(lang, home.services);
 
@@ -35,17 +35,15 @@ const website = {
 ---
 
 <BaseLayout lang={lang} path="/" title={home.meta.title} description={home.meta.description} jsonLd={[website]}>
-  <HomeHero eyebrow={home.hero.eyebrow} title={home.hero.title} html={rich(home.hero.text, lang)} />
-
-  <section class="announcement-section">
-    <div class="container">
-      <Announcement
-        title={home.announcement.title}
-        lines={home.announcement.lines.map((line) => rich(line, lang))}
-        button={{ label: home.announcement.button.label, href: pageHref(home.announcement.button.path, lang) }}
-      />
-    </div>
-  </section>
+  <HomeHero
+    eyebrow={home.hero.eyebrow}
+    title={home.hero.title}
+    html={rich(home.hero.text, lang)}
+    picture={heroSalzburg}
+    location={home.hero.location}
+    caption={home.hero.salzburgCaption}
+    cta={{ label: common.booking.form.submit, href: pageHref('/book/', lang) }}
+  />
 
   <section class="section" aria-labelledby="why-title">
     <div class="container">
@@ -61,7 +59,7 @@ const website = {
     </div>
   </section>
 
-  <PhotoCover picture={aboutPicture} title={home.about.title} titleHref={pageHref(home.about.path, lang)} as="h2" size="block">
+  <PhotoCover picture={aboutPicture} title={home.about.title} titleHref={pageHref(home.about.path, lang)} as="h2" size="block" eager>
     {home.about.paragraphs.map((paragraph) => <p set:html={rich(paragraph, lang)} />)}
   </PhotoCover>
 

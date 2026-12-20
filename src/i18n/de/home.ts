@@ -9,19 +9,10 @@ export const home: Dict['home'] = {
   hero: {
     eyebrow: "Online-Deutschschule",
     title: "Willkommen!",
-    text: "Lernen Sie mit Freude Deutsch – von überall in Europa, gemeinsam mit [uns](/team/)\nund fühlen Sie sich in Deutschland, Österreich und der Schweiz wohl"
-  },
-  announcement: {
-    title: "Neue Kurse:",
-    lines: [
-      "Reguläre [Gruppenkurse](/groups/):",
-      "**B2.1** Montag und Mittwoch, 9:15–10:45, ab 6. Juli",
-      "**B1+** Wiederholung und Festigung des Niveaus B1, Dienstag und Donnerstag, 9:15–10:45, ab 7. Juli"
-    ],
-    button: {
-      label: "Anmelden",
-      path: "/book/"
-    }
+    text: "Lernen Sie mit Freude Deutsch – von überall in Europa, gemeinsam mit [uns](/team/)\nund fühlen Sie sich in Deutschland, Österreich und der Schweiz wohl",
+    // Новые подписи: машинный перевод, на вычитку владельцу.
+    location: "Salzburg · Österreich",
+    salzburgCaption: "Salzburg · Festung Hohensalzburg",
   },
   why: {
     title: "Warum wir?",

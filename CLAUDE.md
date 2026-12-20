@@ -25,7 +25,7 @@
 | Ссылки и выделения внутри текстов | `src/lib/rich.ts`: `[текст](/groups/)`, `**жирный**`, `~~старая цена~~`, перенос строки |
 | `<head>`: title, canonical, hreflang, Open Graph, JSON-LD | `src/components/Seo.astro` |
 | Шаблон страницы | `src/layouts/BaseLayout.astro` |
-| Цвета, шрифт Manrope, отступы | `src/styles/global.css` (переменные в `:root`), шрифты — `src/assets/fonts/` |
+| Цвета, шрифты (Literata, IBM Plex Sans, IBM Plex Mono), отступы | `src/styles/global.css` (переменные в `:root`), шрифты — `src/styles/fonts.css` (`@fontsource*`) |
 | Редиректы со старых адресов Tilda | `redirects` в `astro.config.mjs` |
 | robots.txt, llms.txt | `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` (собираются из словарей) |
 

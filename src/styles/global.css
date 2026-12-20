@@ -1,63 +1,40 @@
 /*
-  Оформление SLOVO: перенесено с обновлённой копии Tilda (refresh.css).
+  Оформление SLOVO — «Salzburger Lesecafé».
+  Тихое литературное кафе и европейская книжная вёрстка: бумага цвета слоновой
+  кости, тонкие линейки, медная патина куполов Зальцбурга, бордовый переплёт, ноль теней.
   Цвета и размеры — только через переменные ниже.
-  Шрифт Manrope лежит локально (src/assets/fonts, лицензия SIL OFL),
-  не с fonts.googleapis.com: в Австрии и ЕС это передача IP посетителя в Google без согласия.
+  Шрифты Literata, IBM Plex Sans и IBM Plex Mono подключены локально в src/styles/fonts.css
+  (без fonts.googleapis.com: в Австрии и ЕС это передача IP посетителя в Google без согласия).
 */
 
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url('../assets/fonts/manrope-cyrillic-wght-normal.woff2') format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url('../assets/fonts/manrope-latin-ext-wght-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 :root {
-  --color-bg: #ffffff;
-  --color-cream: #fbf8f3; /* тёплый фон секций и карточек */
-  --color-text: #14213d; /* заголовки и основной текст */
-  --color-text-muted: #4b5670;
-  --color-border: #e7e1d7;
-  --color-blue: #1d4fc4; /* фирменный синий: ссылки */
-  --color-blue-deep: #0d2a6b; /* тёмные плашки: подвал, мобильное меню */
-  --color-blue-tint: #eef3fd;
-  --color-accent: #f0643a; /* фирменный оранжевый: акценты, значки */
-  --color-accent-strong: #c94a24; /* фон кнопок — темнее, чтобы белый текст читался (контраст 4.7:1) */
-  --color-accent-tint: #fdeee7;
+  --color-bg: #faf8f4; /* бумага цвета слоновой кости */
+  --color-cream: #f2eee6; /* состаренный лист: чередование секций */
+  --color-surface: #ffffff; /* чистые карточки и формы */
+  --color-text: #1c2226; /* типографская краска */
+  --color-text-muted: #525a60; /* графит */
+  --color-border: #d5cfc4; /* тонкие линейки */
+  --color-blue: #27585b; /* зальцбургская медная патина: ссылки, кнопки */
+  --color-blue-deep: #1e3336; /* глубокая патина: подвал, мобильное меню */
+  --color-blue-tint: #edf1f0; /* дымка над Зальцахом */
+  --color-accent: #7e373c; /* бордовый книжный переплёт: акценты, линейки */
+  --color-accent-strong: #27585b; /* кнопки — строгий медно-зелёный (контраст > 7.6:1) */
+  --color-accent-tint: #f4eaeb;
   --color-on-accent: #ffffff;
+  --color-nav-mobile-active: #dca5a9;
 
-  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --container: 72rem;
+  --container: 74rem;
   --gutter: 1.25rem;
-  --radius: 20px;
-  --radius-lg: 28px;
-  --section-space: clamp(3.5rem, 8vw, 6rem);
+  --radius: 2px;
+  --radius-lg: 3px;
+  --section-space: clamp(3.75rem, 7.5vw, 5.75rem);
   --header-height: 4.5rem;
-  --shadow-sm: 0 1px 2px rgb(20 33 61 / 0.05), 0 6px 16px -6px rgb(20 33 61 / 0.1);
-  --shadow: 0 2px 6px rgb(20 33 61 / 0.05), 0 18px 40px -14px rgb(20 33 61 / 0.22);
+  --shadow-sm: none;
+  --shadow: none;
 
   color-scheme: light;
 }
@@ -84,35 +61,37 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgb(240 100 58 / 0.22);
+  background: rgb(126 55 60 / 0.18);
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 800;
-  line-height: 1.15;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.18;
   letter-spacing: -0.015em;
   margin: 0 0 0.6em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
 }
 
 h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(1.75rem, 3.6vw, 2.4rem);
 }
 
 h3 {
   font-size: 1.25rem;
+  font-weight: 500;
   letter-spacing: 0;
 }
 
@@ -131,7 +110,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -156,9 +135,9 @@ img {
   left: var(--gutter);
   top: -3rem;
   padding: 0.5rem 1rem;
-  background: var(--color-accent-strong);
+  background: var(--color-blue);
   color: var(--color-on-accent);
-  border-radius: 999px;
+  border-radius: var(--radius);
   z-index: 100;
 }
 
@@ -173,34 +152,34 @@ img {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.75rem;
+  padding: 0.78rem 1.55rem;
   border: 0;
-  border-radius: 999px;
-  background: var(--color-accent-strong);
+  border-radius: var(--radius);
+  background: var(--color-blue);
   color: var(--color-on-accent);
   font: inherit;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 8px 20px -10px rgb(201 74 36 / 0.7);
-  transition:
-    transform 0.15s,
-    box-shadow 0.15s;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px -10px rgb(201 74 36 / 0.8);
+  background: var(--color-blue-deep);
 }
 
 .button--ghost {
   background: transparent;
   color: var(--color-text);
-  box-shadow: inset 0 0 0 1.5px var(--color-border);
+  box-shadow: inset 0 0 0 1px var(--color-text);
 }
 
 .button--ghost:hover {
-  box-shadow: inset 0 0 0 1.5px var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+  box-shadow: inset 0 0 0 1px var(--color-text);
 }
 
 /* ---------- Секции ---------- */
@@ -218,38 +197,31 @@ img {
 }
 
 .section__title {
-  text-align: center;
+  text-align: left;
+  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-text);
   margin-bottom: 2.5rem;
 }
 
-/* Оранжевая черта под заголовком секции — как на копии Tilda */
-.section__title::after {
-  content: '';
-  display: block;
-  width: 3rem;
-  height: 3px;
-  margin: 1rem auto 0;
-  border-radius: 3px;
-  background: var(--color-accent);
-}
-
 .lead {
-  font-size: 1.25rem;
-  color: var(--color-text-muted);
-  max-width: 44rem;
-  margin-inline: auto;
-  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  max-width: 48rem;
+  margin-inline: 0;
+  text-align: left;
 }
 
-/* ---------- Шапка ---------- */
+/* ---------- Шапка-титульный лист ---------- */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgb(255 255 255 / 0.9);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-text);
 }
 
 .site-header__inner {
@@ -261,8 +233,11 @@ img {
 }
 
 .site-header__logo {
+  font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--color-text);
   text-decoration: none;
   white-space: nowrap;
@@ -290,48 +265,62 @@ img {
 .site-nav a {
   color: var(--color-text);
   text-decoration: none;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-.site-nav a:hover {
-  color: var(--color-blue);
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  color: var(--color-accent);
 }
 
 .site-nav a[aria-current='page'] {
-  color: var(--color-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
 }
 
 .site-nav .site-nav__cta {
-  color: var(--color-on-accent);
-  padding: 0.6rem 1.25rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 0.5rem 1.15rem;
+  text-decoration: none;
 }
 
 .site-nav .site-nav__cta:hover,
 .site-nav .site-nav__cta[aria-current='page'] {
-  color: var(--color-on-accent);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  text-decoration: none;
 }
 
-/* Переключатель языков — капсула, текущий язык залит */
+/* Переключатель языков — строгие печатные ячейки */
 .site-nav .lang-switch {
   display: flex;
   gap: 0;
-  padding: 3px;
+  padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius);
 }
 
 .site-nav .lang-switch a {
   display: block;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 700;
+  padding: 0.32rem 0.6rem;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.site-nav .lang-switch a + a {
+  border-left: 1px solid var(--color-border);
 }
 
 .site-nav .lang-switch a[aria-current='true'] {
-  background: var(--color-blue-deep);
-  color: #fff;
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
 @media (min-width: 981px) {
@@ -348,6 +337,12 @@ img {
 }
 
 @media (max-width: 980px) {
+  .site-header__logo {
+    font-size: clamp(0.9rem, 4.1vw, 1.15rem);
+    letter-spacing: 0.12em;
+    min-width: 0;
+  }
+
   .site-header__toggle {
     display: block;
   }
@@ -373,17 +368,19 @@ img {
   .site-nav a {
     display: block;
     padding: 0.75rem 0;
-    color: #fff;
+    color: var(--color-bg);
   }
 
   .site-nav a[aria-current='page'] {
-    color: var(--color-accent);
+    color: var(--color-nav-mobile-active);
   }
 
   .site-nav .site-nav__cta {
     display: flex;
     margin-top: 0.75rem;
     width: 100%;
+    background: var(--color-accent);
+    color: var(--color-bg);
   }
 
   .site-nav .lang-switch {
@@ -391,112 +388,172 @@ img {
     flex-direction: row;
     gap: 0;
     margin-top: 1rem;
-    padding: 3px;
-    border-color: rgb(255 255 255 / 0.3);
+    border-color: rgb(250 248 244 / 0.32);
   }
 
   .site-nav .lang-switch a {
     padding: 0.35rem 0.9rem;
-    color: #fff;
+    color: var(--color-bg);
+  }
+
+  .site-nav .lang-switch a + a {
+    border-left-color: rgb(250 248 244 / 0.32);
   }
 
   .site-nav .lang-switch a[aria-current='true'] {
-    background: #fff;
+    background: var(--color-bg);
     color: var(--color-blue-deep);
   }
 }
 
-/* ---------- Главная: приветствие ---------- */
+/* ---------- Главная: редакционный разворот с Зальцбургом ---------- */
 
 .home-hero {
-  padding-block: clamp(4rem, 11vw, 7.5rem) clamp(5rem, 12vw, 8rem);
-  text-align: center;
-  background:
-    radial-gradient(60rem 30rem at 85% -10%, var(--color-accent-tint), transparent 70%),
-    radial-gradient(50rem 30rem at 0% 0%, var(--color-blue-tint), transparent 70%),
-    var(--color-bg);
+  background: var(--color-bg);
+  text-align: left;
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 2.5vw, 2rem);
+}
+
+.home-hero__header {
+  border-top: 1px solid var(--color-text);
+  padding-top: 1.5rem;
 }
 
 .eyebrow {
-  display: inline-block;
-  margin-bottom: 1.25rem;
-  padding: 0.35rem 1rem;
-  border-radius: 999px;
-  background: var(--color-accent-tint);
-  color: var(--color-accent-strong);
-  font-size: 0.8125rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  margin: 0 0 1rem;
+  padding: 0;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .home-hero h1 {
-  font-size: clamp(3rem, 10vw, 6rem);
-  margin-bottom: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: var(--color-text);
 }
 
 .home-hero__text {
-  max-width: 42rem;
-  margin-inline: auto;
-  font-size: 1.1875rem;
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.0625rem;
   color: var(--color-text-muted);
 }
 
-/* ---------- Объявление о курсах ---------- */
-
-.announcement-section {
-  margin-top: clamp(-4rem, -6vw, -2.5rem);
-  padding-bottom: var(--section-space);
-  background: linear-gradient(transparent 4rem, var(--color-cream) 4rem);
+.home-hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
 }
 
-.announcement {
-  max-width: 52rem;
-  margin-inline: auto;
-  padding: clamp(1.5rem, 5vw, 3rem);
-  background: var(--color-bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-  text-align: center;
-}
-
-.announcement__title {
-  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-}
-
-.announcement p {
+.home-hero__meta {
+  display: block;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--color-text-muted);
-  margin-bottom: 1.75rem;
 }
 
-/* ---------- «Почему мы?» ---------- */
+.home-hero__media {
+  display: block;
+  margin: 2rem 0 0;
+}
+
+.home-hero__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 8;
+  object-fit: cover;
+  object-position: center 44%;
+  border-top: 1px solid var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-hero__caption {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+@media (min-width: 900px) {
+  .home-hero__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: end;
+  }
+
+  .home-hero__heading {
+    padding-right: 3rem;
+  }
+
+  .home-hero h1 {
+    margin-bottom: 0;
+  }
+
+  .home-hero__aside {
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .home-hero__media {
+    margin-top: 2.25rem;
+  }
+}
+
+/* ---------- «Почему мы?» — печатная таблица с тонкими линейками ---------- */
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+@media (max-width: 960px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .feature {
-  padding: 1.75rem;
-  background: var(--color-cream);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  padding: 2rem 1.75rem;
+  background: transparent;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .feature__number {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 1.25rem;
-  border-radius: 12px;
-  background: var(--color-accent-tint);
-  color: var(--color-accent-strong);
-  font-weight: 800;
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 
 .feature p {
@@ -508,24 +565,28 @@ img {
   margin-bottom: 0;
 }
 
-/* ---------- Отзывы ---------- */
+/* ---------- Отзывы: книжные выдержки с вертикальной линейкой ---------- */
 
 .reviews {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .review {
   display: flex;
   flex-direction: column;
-  padding: 2rem 1.75rem 1.75rem;
-  background: var(--color-bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  padding: 2.25rem 2rem;
+  background: transparent;
+}
+
+.review + .review {
+  border-left: 1px solid var(--color-border);
 }
 
 .review blockquote {
@@ -536,20 +597,29 @@ img {
 .review blockquote::before {
   content: '“';
   display: block;
-  height: 2.25rem;
+  height: 1.85rem;
   color: var(--color-accent);
-  font-size: 4rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 400;
   line-height: 1;
 }
 
 .review blockquote p {
-  color: var(--color-text-muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text);
 }
 
 .review__author {
-  margin: 0;
-  font-weight: 700;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  color: var(--color-blue);
+  letter-spacing: 0.03em;
 }
 
 @media (max-width: 900px) {
@@ -557,8 +627,11 @@ img {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: minmax(17rem, 85%);
+    gap: 1rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    border-top: 0;
+    border-bottom: 0;
     padding-bottom: 1rem;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
@@ -567,6 +640,12 @@ img {
 
   .review {
     scroll-snap-align: start;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .review + .review {
+    border-left: 1px solid var(--color-border);
   }
 }
 
@@ -574,6 +653,7 @@ img {
 
 .cover {
   position: relative;
+  isolation: isolate;
   display: grid;
   align-items: center;
   overflow: hidden;
@@ -594,6 +674,7 @@ img {
 .cover__image {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -603,7 +684,8 @@ img {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgb(13 42 107 / 0.45), rgb(13 42 107 / 0.7));
+  z-index: 0;
+  background: linear-gradient(rgb(28 34 38 / 0.52), rgb(30 51 54 / 0.78));
 }
 
 .cover__content {
@@ -617,8 +699,15 @@ img {
 }
 
 .cover__title {
+  font-style: italic;
+  font-weight: 400;
   color: #fff;
   text-shadow: 0 2px 20px rgb(0 0 0 / 0.25);
+}
+
+.cover__title a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .cover--page .cover__title {
@@ -640,13 +729,18 @@ img {
 }
 
 .text-block__lead {
+  font-family: var(--font-serif);
   font-size: 1.375rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   margin-bottom: 1.5em;
 }
 
 /* ---------- Курсы: фото + описание ---------- */
+
+.groups-lead {
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
 
 .course-blocks {
   display: grid;
@@ -693,8 +787,8 @@ img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
 }
 
 @media (max-width: 860px) {
@@ -724,10 +818,10 @@ img {
 
 .exam-card {
   padding: 1.75rem;
-  background: var(--color-cream);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-top: 4px solid var(--color-accent);
-  border-radius: var(--radius);
+  border-top: 2px solid var(--color-text);
+  border-radius: 0;
 }
 
 .exam-card h2 {
@@ -769,27 +863,32 @@ img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
 }
 
 .member__name {
   font-size: clamp(1.5rem, 3vw, 2rem);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
 }
 
 .member__role {
-  color: var(--color-accent-strong);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
   margin-bottom: 1.25rem;
 }
 
 .member__quote {
   margin: 1.75rem 0 0;
   padding: 1.5rem 1.75rem;
-  border-left: 4px solid var(--color-accent);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-left: 2px solid var(--color-accent);
+  border-radius: 0;
   background: var(--color-cream);
+  font-family: var(--font-serif);
   font-style: italic;
 }
 
@@ -816,8 +915,9 @@ img {
 .contacts__links {
   display: grid;
   gap: 0.5rem;
+  font-family: var(--font-serif);
   font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .contacts__links a {
@@ -848,18 +948,14 @@ img {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  border-radius: 0;
+  transition: border-color 0.15s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
+  border-color: var(--color-text);
 }
 
 .service-card__image {
@@ -895,6 +991,7 @@ img {
 .contact-strip {
   padding-block: 3rem;
   background: var(--color-blue-tint);
+  border-top: 1px solid var(--color-border);
   text-align: center;
 }
 
@@ -903,8 +1000,9 @@ img {
 }
 
 .contact-strip__title {
+  font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 0.5rem !important;
 }
 
@@ -918,8 +1016,8 @@ img {
 }
 
 .booking__contacts {
-  font-size: 1.375rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -939,22 +1037,31 @@ img {
 
 .socials a {
   display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  background: var(--color-accent-tint);
-  color: var(--color-accent-strong);
-  font-weight: 700;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-blue);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
   text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.socials a:hover {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+  color: var(--color-on-accent);
 }
 
 .booking-form {
   display: grid;
   gap: 1rem;
   padding: clamp(1.25rem, 4vw, 2rem);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  background: var(--color-surface);
+  border: 1px solid var(--color-text);
+  border-radius: 0;
 }
 
 .field {
@@ -966,7 +1073,7 @@ img {
 }
 
 .field__label {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9375rem;
   padding: 0;
 }
@@ -976,7 +1083,7 @@ img {
   width: 100%;
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--color-bg);
   color: var(--color-text);
   font: inherit;
@@ -1007,7 +1114,7 @@ img {
 .choice input {
   width: 1.1rem;
   height: 1.1rem;
-  accent-color: var(--color-accent-strong);
+  accent-color: var(--color-blue);
 }
 
 .field--nested {
@@ -1049,7 +1156,7 @@ img {
 }
 
 .prose dt {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .prose dd {
@@ -1071,7 +1178,8 @@ img {
 
 .site-footer {
   background: var(--color-blue-deep);
-  color: rgb(255 255 255 / 0.8);
+  color: rgb(250 248 244 / 0.82);
+  border-top: 2px solid var(--color-accent);
   padding-block: 2.5rem;
   font-size: 0.9375rem;
 }
@@ -1095,5 +1203,5 @@ img {
 }
 
 .site-footer a {
-  color: #fff;
+  color: var(--color-bg);
 }

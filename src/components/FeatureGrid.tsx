@@ -9,12 +9,14 @@ export default function FeatureGrid({ items }: Props) {
       {items.map((item, index) => (
         <li key={item.title} className="feature">
           <span className="feature__number" aria-hidden="true">
-            {index + 1}
+            {String(index + 1).padStart(2, '0')}
           </span>
-          <h3>{item.title}</h3>
-          {item.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <div className="feature__body">
+            <h3>{item.title}</h3>
+            {item.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </li>
       ))}
     </ol>
