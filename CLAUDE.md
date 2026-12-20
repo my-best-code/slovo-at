@@ -27,6 +27,7 @@
 | `<head>`: title, canonical, hreflang, Open Graph, JSON-LD | `src/components/Seo.astro` |
 | Шаблон страницы | `src/layouts/BaseLayout.astro` |
 | Цвета, шрифты (Literata, IBM Plex Sans, IBM Plex Mono), отступы | `src/styles/global.css` (переменные в `:root`), шрифты — `src/styles/fonts.css` (`@fontsource*`) |
+| Тёмная тема | второй набор переменных в `global.css`, в `@media (prefers-color-scheme: dark)`. Включается по настройке системы, без переключателя. Цвет меняем или добавляем в **обоих** наборах; если меняется `--color-bg`, то и `theme-color` в `BaseLayout.astro`. Тёмные цвета снега — в таком же блоке `src/winter/winter.css`: если меняются фон или цвета текста, проверить контраст текста на `--winter-snow` (сейчас 4.52:1) |
 | Зимнее оформление (снег) | `src/winter/`, дата выключения — `winter.until` в `src/data/site.ts` |
 | Редиректы со старых адресов Tilda | `redirects` в `astro.config.mjs` |
 | robots.txt, llms.txt | `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` (собираются из словарей) |

@@ -48,6 +48,10 @@ const langLinks = langs.map((code) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Тёмная тема: фон до загрузки стилей и цвет панели браузера. Цвета те же, что --color-bg в global.css. */}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161c1e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
     <meta name="generator" content={Astro.generator} />
     <Seo title={title} description={description} lang={lang} path={path} image={image} noindex={noindex} canonicalLang={canonicalLang} jsonLd={jsonLd} />

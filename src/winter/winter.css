@@ -274,6 +274,46 @@
     display: none;
   }
 }
+/* Тёмная тема: вечер. Хлопья на фоне — снег в сумерках, рисунки — те же узоры в тёплом свете из окна. */
+@media (prefers-color-scheme: dark) {
+  .winter {
+    --winter-snow: #374853; /* за текстом: серый 4.62:1, розовый 4.52:1, светлее нельзя */
+    --winter-heart: #5a3d45; /* розовый текст 4.57:1 */
+  }
+  /* Белый теплее и мягче, а прозрачные части чуть плотнее, чтобы рисунки не терялись на закате. */
+  .winter-window {
+    --winter-snow: #f8f4ec;
+    --winter-heart: #f8f4ec;
+    --winter-tree: rgb(248 244 236 / 0.33);
+    --winter-tree-shade: rgb(248 244 236 / 0.92);
+    --winter-tree-snow: #f8f4ec;
+    --winter-trunk: rgb(248 244 236 / 0.8);
+    --winter-indigo: rgb(248 244 236 / 0.33);
+    --winter-indigo-shade: rgb(248 244 236 / 0.18);
+    --winter-rose: rgb(248 244 236 / 0.33);
+    --winter-rose-shade: rgb(248 244 236 / 0.18);
+    --winter-straw: rgb(248 244 236 / 0.33);
+    --winter-straw-shade: rgb(248 244 236 / 0.95);
+    --winter-icing: #f8f4ec;
+    --winter-thread: rgb(248 244 236 / 0.92);
+  }
+  /* Сугроб: дальний гребень в лунном свете, ближний склон в тени. */
+  .winter .winter-drift {
+    --winter-drift: #6f8184;
+  }
+  .winter .winter-drift.is-far {
+    --winter-drift: #c3cbc8;
+    opacity: 0.75;
+  }
+  /* Подножие сугроба и нижний край фото растворяются в цвете страницы. */
+  .winter-window::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(clamp(14px, 2.6vw, 34px) / 2); /* столько ближнего сугроба видно на гребне */
+    background: linear-gradient(transparent, 55%, var(--color-bg));
+  }
+}
 [data-winter-asleep] .winter * {
   animation-play-state: paused;
 }
