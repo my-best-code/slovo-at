@@ -60,8 +60,8 @@ const GOLDEN = 0.618034;
 /** Падающие по очереди предметы: размер в px и доля пути на небе. */
 const KEEPSAKES: Record<KeepsakeKind, { size: number; reach: number }> = {
   heart: { size: 22, reach: 0.92 },
-  linzer: { size: 26, reach: 1 },
-  kipferl: { size: 24, reach: 0.88 },
+  linzer: { size: 38, reach: 1 },
+  kipferl: { size: 34, reach: 0.88 },
   letter: { size: 28, reach: 0.7 },
 };
 const KEEPSAKE_KINDS: readonly KeepsakeKind[] = ['heart', 'linzer', 'kipferl', 'letter'];
