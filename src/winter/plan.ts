@@ -3,7 +3,11 @@
 export type Random = () => number;
 
 export type FlakeKind = 'fluff' | 'small' | 'lace';
-export type GuestKind = 'tree-fluffy' | 'tree-scribble' | 'toy-ball' | 'toy-drop' | 'toy-star' | 'heart-stitched';
+export type KeepsakeKind = 'heart' | 'linzer' | 'kipferl' | 'letter';
+export type GuestKind = 'tree-fluffy' | 'tree-scribble' | 'toy-ball' | 'toy-drop' | 'toy-star' | 'heart-stitched' | 'bell' | 'lantern' | 'mug';
+
+/** Доля падения в общем цикле памятных предметов (соответствует @keyframes winter-keepsake). */
+export const KEEPSAKE_FALL = 0.3;
 
 export interface Falling {
   /** Левый край, % ширины слоя. */
@@ -21,6 +25,9 @@ export interface Falling {
 }
 export interface Flake extends Falling {
   kind: FlakeKind;
+}
+export interface Keepsake extends Falling {
+  kind: KeepsakeKind;
 }
 /** Ветер качает группу хлопьев целиком: отдельная анимация на каждое хлопье
  *  вдвое дороже для процессора (замер в vocab: 22 % против 11 %). */
@@ -50,11 +57,29 @@ const FLAKES: Record<FlakeKind, { size: [number, number]; speed: [number, number
 const MIX: FlakeKind[] = ['fluff', 'small', 'fluff', 'lace', 'fluff', 'small', 'fluff', 'small'];
 const GOLDEN = 0.618034;
 
-/** Соседи по времени стоят не ближе трети ширины фото. */
-const PLACES = [0.92, 0.45, 0.82, 0.22, 0.7, 0.34];
-const GUESTS: GuestKind[] = ['toy-ball', 'tree-fluffy', 'heart-stitched', 'toy-star', 'tree-scribble', 'toy-drop'];
+/** Падающие по очереди предметы: размер в px и доля пути на небе. */
+const KEEPSAKES: Record<KeepsakeKind, { size: number; reach: number }> = {
+  heart: { size: 22, reach: 0.92 },
+  linzer: { size: 26, reach: 1 },
+  kipferl: { size: 24, reach: 0.88 },
+  letter: { size: 28, reach: 0.7 },
+};
+const KEEPSAKE_KINDS: readonly KeepsakeKind[] = ['heart', 'linzer', 'kipferl', 'letter'];
+
+/** Соседи по времени (включая последнего и первого) стоят не ближе трети ширины фото. */
+const PLACES = [0.92, 0.45, 0.82, 0.28, 0.72, 0.2, 0.62, 0.14, 0.54];
+const GUESTS: readonly GuestKind[] = ['toy-ball', 'tree-fluffy', 'heart-stitched', 'toy-star', 'tree-scribble', 'toy-drop', 'bell', 'lantern', 'mug'];
 
 const between = (random: Random, [from, to]: [number, number]) => from + random() * (to - from);
+
+function shuffle<T>(items: readonly T[], random: Random): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j]!, copy[i]!];
+  }
+  return copy;
+}
 
 function falling(
   random: Random,
@@ -117,32 +142,51 @@ export function planWinds(groups: number, flakes: Flake[], random: Random): Wind
   });
 }
 
-export function planHeart(layer: { height: number; drop: number }, size: number, random: Random): Falling {
-  return {
-    ...falling(random, {
-      x: between(random, [20, 85]),
-      size,
-      speed: 16,
-      drop: layer.drop,
-      height: layer.height,
+/** Четыре предмета (сердечко, печенье, письмо) падают строго по очереди в общем цикле. */
+export function planKeepsakes(layer: { height: number; drop: number; melt?: boolean }, random: Random): Keepsake[] {
+  const seconds = ((layer.drop / 100) * layer.height + 32) / 16;
+  const cycle = seconds / KEEPSAKE_FALL;
+  const kinds = shuffle(KEEPSAKE_KINDS, random);
+  const start = random();
+  return kinds.map((kind, i) => {
+    const drop = layer.melt ? layer.drop * KEEPSAKES[kind].reach : layer.drop;
+    return {
+      kind,
+      x: 12 + ((start + i * GOLDEN) % 1) * 76,
+      size: KEEPSAKES[kind].size,
+      drop,
+      // В --fall идёт полный цикл, иначе очереди разойдутся по фазе.
+      seconds: cycle,
+      delay: 6 + (i * cycle) / kinds.length,
       angle: 0,
-    }),
-    delay: 9,
-  };
+      rest: between(random, [0.1, 0.8]) * drop,
+    };
+  });
 }
 
 /** Каждый рисунок появляется один раз за круг. */
 export function planGuests(random: Random): Guest[] {
-  const kinds = [...GUESTS];
-  for (let i = kinds.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [kinds[i], kinds[j]] = [kinds[j]!, kinds[i]!];
-  }
-  return kinds.map((kind, i) => ({
-    kind,
-    place: PLACES[i]!,
-    thread: between(random, [20, 50]),
-    degrees: kind.startsWith('tree') ? 1.2 : 2.4,
-    swingSeconds: between(random, [3.2, 4.2]),
-  }));
+  return shuffle(GUESTS, random).map((kind, i) => {
+    let degrees = 2.4;
+    let swingSeconds = between(random, [3.2, 4.2]);
+    if (kind === 'bell') {
+      degrees = 4.5;
+      swingSeconds = 1.6; // период должен совпадать с .winter-clapper в winter.css
+    } else if (kind === 'lantern') {
+      degrees = 1.4;
+      swingSeconds = between(random, [4.6, 5.4]);
+    } else if (kind === 'mug') {
+      degrees = 0;
+      swingSeconds = 4;
+    } else if (kind.startsWith('tree')) {
+      degrees = 1.2;
+    }
+    return {
+      kind,
+      place: PLACES[i]!,
+      thread: between(random, [20, 50]),
+      degrees,
+      swingSeconds,
+    };
+  });
 }

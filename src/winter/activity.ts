@@ -30,3 +30,15 @@ export function watchActivity(win: Target, doc: Doc, set: (active: boolean) => v
     doc.removeEventListener('visibilitychange', wake);
   };
 }
+
+/** Ставит data-away элементам вне кадра, чтобы их внутренние анимации стояли на паузе. */
+export function watchStage(root: ParentNode = document, selector = '.winter-guest, .winter-keepsake'): () => void {
+  if (typeof IntersectionObserver === 'undefined') return () => {};
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.toggleAttribute('data-away', !entry.isIntersecting);
+    }
+  });
+  for (const el of root.querySelectorAll(selector)) observer.observe(el);
+  return () => observer.disconnect();
+}

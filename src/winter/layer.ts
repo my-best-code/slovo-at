@@ -1,6 +1,6 @@
-import { watchActivity } from './activity';
-import { ART, DRIFT } from './art';
-import { planFlakes, planGuests, planHeart, planWinds, type Falling, type Guest, type Random, type Wind } from './plan';
+import { watchActivity, watchStage } from './activity';
+import { ART, DRIFT, drawing } from './art';
+import { planFlakes, planGuests, planKeepsakes, planWinds, type Falling, type Guest, type Keepsake, type Random, type Wind } from './plan';
 // ?inline: обычный import Astro встроил бы в <head> каждой страницы, даже без снега.
 import css from './winter.css?inline';
 
@@ -31,13 +31,16 @@ const falling = (f: Falling) =>
     rest: f.rest.toFixed(1),
   });
 
-const snow = (winds: Wind[], heart: Falling) =>
+const snow = (winds: Wind[], keepsakes: Keepsake[]) =>
   winds
     .map(
       (wind, group) =>
         `<div class="winter-wind" style="${style({ sway: `${wind.sway.toFixed(1)}px`, 'sway-time': `${wind.seconds.toFixed(1)}s`, 'sway-delay': `${wind.delay.toFixed(1)}s` })}">` +
-        wind.flakes.map((flake) => `<span class="winter-flake" style="${falling(flake)}">${svg(ART[flake.kind])}</span>`).join('') +
-        (group === 0 ? `<span class="winter-flake winter-heart" style="${falling(heart)}">${svg(ART.heart)}</span>` : '') +
+        wind.flakes.map((flake) => `<span class="winter-flake" style="${falling(flake)}">${drawing(ART[flake.kind])}</span>`).join('') +
+        keepsakes
+          .filter((_item, i) => i % winds.length === group)
+          .map((item) => `<span class="winter-keepsake is-${item.kind}" style="${falling(item)}"><i>${drawing(ART[item.kind])}</i></span>`)
+          .join('') +
         '</div>',
     )
     .join('');
@@ -45,8 +48,8 @@ const snow = (winds: Wind[], heart: Falling) =>
 const visitors = (guests: Guest[]) =>
   guests
     .map((guest, turn) => {
-      const kind = guest.kind.startsWith('tree') ? 'is-tree' : 'is-toy';
-      return `<span class="winter-guest ${kind}" style="${style({ turn, place: guest.place, thread: `${guest.thread.toFixed(0)}px`, swing: `${guest.degrees}deg`, 'swing-time': `${guest.swingSeconds.toFixed(1)}s` })}"><i class="winter-thread"></i>${svg(ART[guest.kind])}</span>`;
+      const kind = guest.kind.startsWith('tree') || guest.kind === 'mug' ? 'is-tree' : 'is-toy';
+      return `<span class="winter-guest ${kind}" style="${style({ turn, place: guest.place, thread: `${guest.thread.toFixed(0)}px`, swing: `${guest.degrees}deg`, 'swing-time': `${guest.swingSeconds.toFixed(1)}s` })}"><i class="winter-thread"></i><span class="winter-drawing">${drawing(ART[guest.kind])}</span></span>`;
     })
     .join('');
 
@@ -58,12 +61,12 @@ export function mount(sky: HTMLElement): void {
   if (document.referrer.startsWith(`${location.origin}/`)) sky.classList.add('is-continued');
   sky.innerHTML = `<div class="winter-stage">${snow(
     planWinds(5, planFlakes(36, { height: 800, drop: [34, 96] }, random, ['small', 'lace', 'small', 'fluff']), random),
-    planHeart({ height: 800, drop: 80 }, 18, random),
+    planKeepsakes({ height: 800, drop: 88, melt: true }, random),
   )}</div>`;
 
   const scene = { height: 440, drop: [104, 104] as [number, number] };
   const inside =
-    `<div class="winter-stage"><div class="winter-snow">${snow(planWinds(3, planFlakes(26, scene, random), random), planHeart({ height: 440, drop: 104 }, 22, random))}</div>${visitors(planGuests(random))}</div>` +
+    `<div class="winter-stage"><div class="winter-snow">${snow(planWinds(3, planFlakes(26, scene, random), random), planKeepsakes({ height: 440, drop: 104 }, random))}</div>${visitors(planGuests(random))}</div>` +
     ['winter-drift is-far', 'winter-drift'].map((name) => svg(DRIFT, '0 0 480 24', ` class="${name}" preserveAspectRatio="none"`)).join('');
   for (const photo of document.querySelectorAll('.home-hero__img, .cover__image')) {
     const pane = document.createElement('div');
@@ -72,5 +75,6 @@ export function mount(sky: HTMLElement): void {
     pane.innerHTML = inside;
     photo.after(pane);
   }
+  watchStage(document);
   watchActivity(window, document, (active) => document.documentElement.toggleAttribute('data-winter-asleep', !active));
 }

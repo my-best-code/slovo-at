@@ -27,7 +27,7 @@
 | `<head>`: title, canonical, hreflang, Open Graph, JSON-LD | `src/components/Seo.astro` |
 | Шаблон страницы | `src/layouts/BaseLayout.astro` |
 | Цвета, шрифты (Literata, IBM Plex Sans, IBM Plex Mono), отступы | `src/styles/global.css` (переменные в `:root`), шрифты — `src/styles/fonts.css` (`@fontsource*`) |
-| Тёмная тема | второй набор переменных в `global.css`, `:root[data-theme='dark']`. `data-theme` ставит `src/components/ThemeScript.astro`: выбор посетителя в переключателе (`ThemeSwitch.tsx`) или настройка системы. Выбор хранится в `localStorage`, это описано в `DatenschutzPage.astro`. Цвет меняем или добавляем в **обоих** наборах; если меняется `--color-bg`, то и `data-light`/`data-dark` у `theme-color` в `BaseLayout.astro`. Тёмные цвета снега — в таком же блоке `src/winter/winter.css`: если меняются фон или цвета текста, проверить контраст текста на `--winter-snow` (сейчас 4.52:1) |
+| Тёмная тема | второй набор переменных в `global.css`, `:root[data-theme='dark']`. `data-theme` ставит `src/components/ThemeScript.astro`: выбор посетителя в переключателе (`ThemeSwitch.tsx`) или настройка системы. Выбор хранится в `localStorage`, это описано в `DatenschutzPage.astro`. Цвет меняем или добавляем в **обоих** наборах; если меняется `--color-bg`, то и `data-light`/`data-dark` у `theme-color` в `BaseLayout.astro`. Тёмные цвета снега и падающих предметов — в таком же блоке `src/winter/winter.css` (`--winter-snow`, `--winter-heart`, `--winter-cookie`, `--winter-paper-line`, `--winter-seal`): если меняются фон или цвета текста, проверить контраст текста на них (порог 4.5:1) |
 | Зимнее оформление (снег) | `src/winter/`, дата выключения — `winter.until` в `src/data/site.ts` |
 | Редиректы со старых адресов Tilda | `redirects` в `astro.config.mjs` |
 | robots.txt, llms.txt | `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` (собираются из словарей) |
@@ -69,8 +69,13 @@
 ## Зимнее оформление
 
 - Управляется полем `site.winter.until` в `src/data/site.ts` (`'2027-01-14'`, часовой пояс `Europe/Vienna`); `null` выключает снег. На страницах с `canonicalLang` (Impressum, Datenschutz) не выводится. Скрипт ничего не сохраняет в браузере и не обращается к внешним серверам, поэтому `DatenschutzPage.astro` менять не нужно.
+- Состав: снежинки, 4 падающих по очереди предмета в `planKeepsakes` (`heart`, `linzer`, `kipferl`, `letter`) и 9 гостей на фото в `planGuests` (включая `bell`, `lantern` и `mug`). `watchStage` в `src/winter/activity.ts` ставит `data-away` элементам вне кадра, чтобы их внутренние анимации стояли на паузе.
 - **Удалить насовсем:** папку `src/winter/`, `scripts/check-winter.mjs`, импорт `Winter` и строку `{!canonicalLang && <Winter />}` в `src/layouts/BaseLayout.astro`, поле `winter` в `src/data/site.ts`, строки в `README.md` и `CLAUDE.md`.
 - **Важно не сломать:**
+  - двигаем HTML-обёртки (`<i>`), а не `<svg>` напрямую (иначе Chrome анимирует через главный поток);
+  - сохраняем порядок слоёв в `src/winter/art.ts`: свечение и пламя лежат между стеклом и рамой фонарика, язычок — под колокольчиком, пар — под кружкой;
+  - блок тёмной темы в `src/winter/winter.css` держим **после** светлых правил (та же специфичность), а правила `[data-away]` — **до** `[data-winter-asleep]`;
+  - цвета фоновых рисунков не делаем ярче в тёмной и темнее в светлой теме (подобраны на границе контраста 4.5:1);
   - в `src/winter/layer.ts` оставляем `import css from './winter.css?inline'`, чтобы Astro не встраивал стили снега в `<head>` каждой страницы;
   - не превращаем `src/winter/` в React-островок (`client:*`), чтобы не тащить React на десктоп;
   - при изменении ширины или кегля заголовка обложек нужно перепроверить `--clear-x` и `--clear-y` в `src/winter/winter.css`.
