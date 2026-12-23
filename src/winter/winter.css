@@ -147,7 +147,7 @@
 /* Падают по очереди: сердечко, печенье, письмо. Внешний span падает, внутренний i качается. */
 .winter-keepsake {
   position: absolute;
-  top: -32px;
+  top: calc(var(--size) * -1 - 6px);
   left: var(--x);
   width: var(--size);
   height: var(--size);
@@ -196,7 +196,7 @@
     opacity: 1;
   }
   30% {
-    translate: 0 calc(32px + var(--drop) * 1cqh);
+    translate: 0 calc(var(--size) + 6px + var(--drop) * 1cqh);
     opacity: 0;
   }
   /* Ждёт над верхним краем: там watchStage видит, что предмета нет в кадре. */
@@ -498,9 +498,11 @@
   .winter * {
     animation: none !important;
   }
-  .winter-flake,
-  .winter-keepsake {
+  .winter-flake {
     translate: 0 calc(32px + var(--rest) * 1cqh);
+  }
+  .winter-keepsake {
+    translate: 0 calc(var(--size) + 6px + var(--rest) * 1cqh);
   }
   .winter-guest ~ .winter-guest ~ .winter-guest {
     display: none;
